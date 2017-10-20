@@ -1,20 +1,20 @@
-- Example how to use:
+- Como usar la clase Conexion:
 ```php
-require_once 'includes/DB/Connection.php';
+require_once 'includes/DB/Conexion.php';
 
-$connection = new Connection();
+$con = new Conexion();
 
-$res = $connection->query('select * from usuario');
+$res = $con->query('select * from usuario');
 
 while ($row = $res->fetch_object()) {
     echo $row->dni . "\t" . $row->nombre . " " . $row->apellidos . "<br>";
 }
 
-$connection->close();
+$con->close();
 ```
-- If you want to connect with another database, you can use this:
+- Para conectarse con otros datos:
 ```php
-include 'includes/DB/Connection.php';
+include 'includes/DB/conexion.php';
 
 $connection = new Connection(false); // It's important to not connect by default
 
